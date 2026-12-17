@@ -1,1045 +1,434 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" id="htmlRoot">
+<html lang="ar" dir="rtl" id="root">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title id="pageTitle">نوره محمد باخيل — Computer & Network Engineer</title>
+<title>Noorah Bakhil portfolio</title>
+<meta name="claude:search" content="A bilingual Arabic and English personal portfolio for a computer and network engineering student who builds embedded systems and IoT prototypes. Visitors browse projects, awards, leadership, volunteering and certificates, and can switch language. Warm beige and coffee-brown design where a circuit trace runs down the page linking each section like components on a board, with an LED grid for a 100-projects challenge. Also known as a personal website, CV site or GitHub Pages portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg-main: #0f172a;
-    --card-bg: #1e293b;
-    --card-border: #334155;
-    --accent: #38bdf8;
-    --accent-glow: rgba(56, 189, 248, 0.15);
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --font-main: 'Tajawal', 'Plus Jakarta Sans', sans-serif;
-  }
+:root{color-scheme:light;--bg:#f4ede3;--card:#fbf8f2;--soft:#e9dfd0;--ink:#3a2a20;--mute:#66574b;--rose:#a3552b;--glow:#d9a074;--line:#dfd2bf}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 'IBM Plex Sans Arabic',Tahoma,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4,p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  
-  body {
-    background-color: var(--bg-main);
-    color: var(--text-primary);
-    font-family: var(--font-main);
-    line-height: 1.7;
-    overflow-x: hidden;
-    padding-bottom: 60px;
-    scroll-behavior: smooth;
-  }
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(244,237,227,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.led{width:12px;height:12px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 4px #ecd5bf,0 0 12px var(--glow);flex:none}
+.links{display:flex;gap:2px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font-size:15px;font-weight:500;color:var(--mute);padding:8px 12px;border-radius:10px}
+.links a:hover{color:var(--ink);background:var(--soft)}
+#lang{font:inherit;font-size:15px;font-weight:600;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:6px 18px;min-height:44px;cursor:pointer}
+#lang:hover{background:var(--ink);color:var(--bg)}
 
-  .container {
-    max-width: 1050px;
-    margin: 0 auto;
-    padding: 0 20px;
-  }
+/* hero */
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center;padding-block:clamp(40px,6vw,80px)}
+.lcd{display:inline-flex;flex-direction:column;background:#3a2a20;color:#ecc49b;font:24px/1.05 VT323,monospace;padding:10px 16px;border-radius:10px;border:5px solid #cdb8a0;box-shadow:inset 0 0 18px rgba(217,160,116,.35);margin-bottom:24px;direction:ltr;letter-spacing:.5px}
+.lcd span:last-child::after{content:'_';animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.hero h1{font-size:clamp(40px,5.4vw,62px);line-height:1.08;font-weight:700;margin-bottom:10px}
+.role{font-size:19px;font-weight:600;color:var(--rose);margin-bottom:18px}
+.about{color:var(--mute);max-width:54ch;margin-bottom:28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:14px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+.frame{position:relative;justify-self:center;width:min(100%,460px)}
+.frame img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 28px 28px;border:8px solid var(--card);box-shadow:0 24px 50px -20px rgba(58,42,32,.45)}
+.frame svg{position:absolute;inset:auto;bottom:-34px;inset-inline-start:-34px;width:150px;height:150px}
+.pin{position:absolute;background:var(--card);border-radius:14px;padding:10px 16px;font-size:15px;font-weight:600;box-shadow:0 10px 26px -10px rgba(58,42,32,.4);display:flex;gap:10px;align-items:center}
+.p1{top:14%;inset-inline-end:-6%}.p2{bottom:16%;inset-inline-end:-10%}
 
-  /* NAVIGATION BAR (تم تعديل التنسيق لمنع التداخل) */
-  .navbar-container {
-    position: sticky;
-    top: 15px;
-    z-index: 1000;
-    max-width: 1050px;
-    margin: 15px auto 25px auto;
-    padding: 0 20px;
-  }
+/* highlights strip */
+.hi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--ink);color:var(--bg);border-radius:24px;overflow:hidden}
+.hi div{padding:22px 24px;border-inline-start:1px solid rgba(244,237,227,.15)}
+.hi div:first-child{border:0}
+.hi b{display:block;font-size:30px;line-height:1.15;font-weight:700;color:#ecc49b}
+.hi span{font-size:15px}
 
-  .navbar {
-    background: rgba(30, 41, 59, 0.9);
-    backdrop-filter: blur(12px);
-    border: 1px solid var(--card-border);
-    border-radius: 14px;
-    padding: 10px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
-  }
+/* circuit spine */
+main{position:relative}
+.sec{position:relative;padding-block:clamp(56px,7vw,96px)}
+.sec .wrap{position:relative;padding-inline-start:calc(max(5vw,16px) + 44px)}
+.sec .wrap::before{content:'';position:absolute;inset-inline-start:max(5vw,16px);top:-96px;bottom:-96px;width:2px;background:repeating-linear-gradient(var(--line) 0 10px,transparent 10px 16px);margin-inline-start:7px}
+.sec h2{position:relative;font-size:clamp(30px,3.6vw,42px);line-height:1.15;font-weight:700;margin-bottom:30px}
+.sec h2::before{content:'';position:absolute;inset-inline-start:-44px;top:.35em;width:16px;height:16px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 5px #ecd5bf,0 0 16px var(--glow)}
+.sec h2 small{display:table;font:22px/1 VT323,monospace;color:var(--rose);margin-bottom:6px;direction:ltr;text-align:start}
 
-  .nav-brand {
-    font-weight: 900;
-    font-size: 16px;
-    color: var(--accent);
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    white-space: nowrap;
-  }
+/* challenge */
+.chal{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:center;background:var(--card);border-radius:24px;padding:clamp(22px,3vw,36px);margin-bottom:28px;border:1px solid var(--line)}
+.chal .n{font-size:56px;font-weight:700;line-height:1}
+.chal .n small{font-size:22px;color:var(--mute);font-weight:500}
+.chal h3{font-size:21px;margin:8px 0 6px}
+.chal p{color:var(--mute);font-size:16px;margin-bottom:16px}
+.chal a{font-weight:600;color:var(--rose)}
+.leds{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:6px;direction:ltr}
+.leds i{aspect-ratio:1;border-radius:50%;background:var(--soft)}
+.leds i.on{background:var(--rose);box-shadow:0 0 8px var(--glow)}
 
-  .nav-brand span.dot {
-    width: 8px;
-    height: 8px;
-    background: var(--accent);
-    border-radius: 50%;
-    display: inline-block;
-  }
+/* projects */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--card);border-radius:24px;overflow:hidden;margin-bottom:24px;border:1px solid var(--line)}
+.feat img{width:100%;height:100%;object-fit:cover;min-height:300px}
+.feat div{padding:clamp(24px,4vw,44px)}
+.place{display:inline-block;background:var(--rose);color:#fff;font-weight:600;font-size:14px;border-radius:999px;padding:4px 14px;margin-bottom:14px}
+.feat h3{font-size:clamp(24px,3vw,30px);line-height:1.25;margin-bottom:12px}
+.feat p,.card p{color:var(--mute);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);border:1px solid var(--line)}
+.card img,.card .ph{width:100%;height:100%;min-height:220px;object-fit:cover}
+.card .ph{background:var(--soft);display:grid;place-items:center}
+.card div.t{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:19px;line-height:1.35}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;font-weight:500;background:var(--soft);border-radius:8px;padding:3px 10px}
 
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    flex-wrap: wrap;
-    list-style: none;
-  }
+/* awards */
+.aw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:20px;background:var(--card);border-radius:18px;border:1px solid var(--line);align-items:start}
+.medal{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:26px;background:var(--soft);color:var(--ink)}
+.medal.hot{background:var(--rose);color:#fff}
+.medal svg{width:28px;height:28px}
+.row h3{font-size:18px;line-height:1.4}
+.row .o{color:var(--mute);font-size:15px}
+.row .d{font-size:14px;font-weight:600;color:var(--rose)}
 
-  .nav-links a {
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 500;
-    padding: 5px 10px;
-    border-radius: 8px;
-    transition: all 0.2s ease;
-    white-space: nowrap;
-  }
+/* experience */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px;align-items:start}
+.box{background:var(--card);border-radius:22px;padding:8px 26px 14px;border:1px solid var(--line)}
+.box h3.sub{font-size:20px;color:var(--rose);padding:18px 0 4px}
+.it{padding:16px 0;border-bottom:1px solid var(--line)}
+.it:last-child{border:0}
+.it .d{font-size:14px;color:var(--rose);font-weight:600}
+.it h4{margin:4px 0 2px;font-size:17px;font-weight:600;line-height:1.45}
+.it .o{font-size:15px;color:var(--mute)}
+.it p{font-size:15px;color:var(--mute);margin-top:6px}
 
-  .nav-links a:hover {
-    color: var(--accent);
-    background: var(--accent-glow);
-  }
+/* certs */
+.certhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:30px}
+.certhead h2{margin:0}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+.arrows button:hover{background:var(--ink);color:var(--bg)}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-color:var(--glow) transparent}
+.cert{flex:0 0 min(78%,250px);scroll-snap-align:start;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px;background:var(--card)}
+.cert .d{font-size:13px;font-weight:600;color:var(--rose)}
+.cert h3{font-size:16px;line-height:1.5;font-weight:600}
+.cert .o{margin-top:auto;font-size:14px;color:var(--mute)}
 
-  .nav-cta {
-    background: var(--accent) !important;
-    color: #0f172a !important;
-    font-weight: 700 !important;
-    padding: 6px 12px !important;
-    border-radius: 8px !important;
-    transition: opacity 0.2s ease !important;
-  }
+/* edu + skills */
+.edu{background:var(--card);border-radius:22px;padding:26px;border:1px solid var(--line)}
+.edu h3{font-size:22px;line-height:1.35;margin:6px 0}
+.edu .o{color:var(--mute)}
+.sk h3{font-size:16px;margin:0 0 10px}
+.sk div{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.sk span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:15px}
 
-  .nav-cta:hover {
-    opacity: 0.9;
-    background: var(--accent) !important;
-  }
+/* contact */
+.contact{background:var(--ink);color:var(--bg);margin-top:40px}
+.contact .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(48px,6vw,80px)}
+.contact img{width:clamp(150px,18vw,220px);aspect-ratio:1;object-fit:cover;border-radius:110px 110px 24px 24px;border:6px solid #ecc49b}
+.contact h2{font-size:clamp(30px,3.6vw,42px);line-height:1.15;margin-bottom:10px}
+.contact p{max-width:56ch;margin-bottom:24px;color:#e6d8c8}
+.contact .btn{border-color:var(--bg)}
+.contact .btn.dark{background:var(--bg);color:var(--ink)}
+.contact .btn.ghost{color:var(--bg)}
+.mail{font-size:15px;margin-top:14px;color:#e6d8c8}
+footer{background:var(--ink);color:#c2b09e;font-size:14px;padding:0 0 24px;text-align:center}
 
-  .lang-btn {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--card-border);
-    color: var(--accent);
-    font-family: var(--font-main);
-    font-weight: 700;
-    font-size: 12px;
-    padding: 5px 12px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    white-space: nowrap;
-  }
-
-  .lang-btn:hover {
-    background: var(--accent-glow);
-    border-color: var(--accent);
-  }
-
-  /* CARDS & SECTIONS */
-  .modern-card {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 16px;
-    padding: 35px;
-    margin-bottom: 30px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-    transition: border-color 0.2s ease;
-  }
-
-  .modern-card:hover {
-    border-color: rgba(56, 189, 248, 0.4);
-  }
-
-  .section-tag {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--accent);
-    background: var(--accent-glow);
-    padding: 4px 12px;
-    border-radius: 20px;
-    margin-bottom: 10px;
-    letter-spacing: 0.5px;
-  }
-
-  .section-title {
-    font-size: 26px;
-    font-weight: 900;
-    color: var(--text-primary);
-    margin-bottom: 24px;
-  }
-
-  /* HERO SECTION */
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 240px 1fr;
-    gap: 40px;
-    align-items: center;
-  }
-
-  .hero-img-box {
-    width: 100%;
-    height: 240px;
-    border-radius: 14px;
-    overflow: hidden;
-    border: 2px solid var(--card-border);
-    background: #000;
-  }
-
-  .hero-img-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .hero-content h1 {
-    font-size: 36px;
-    font-weight: 900;
-    color: var(--text-primary);
-    margin-bottom: 6px;
-  }
-
-  .hero-subtitle {
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--accent);
-    margin-bottom: 16px;
-  }
-
-  .hero-desc {
-    font-size: 15px;
-    color: var(--text-secondary);
-    margin-bottom: 24px;
-    line-height: 1.8;
-  }
-
-  .btn-group {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .btn-modern {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 700;
-    font-size: 14px;
-    padding: 10px 20px;
-    border-radius: 10px;
-    text-decoration: none;
-    transition: all 0.2s ease;
-  }
-
-  .btn-primary {
-    background: var(--accent);
-    color: #0f172a;
-  }
-
-  .btn-primary:hover {
-    opacity: 0.9;
-    transform: translateY(-2px);
-  }
-
-  .btn-secondary {
-    background: rgba(255, 255, 255, 0.05);
-    color: var(--text-primary);
-    border: 1px solid var(--card-border);
-  }
-
-  .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: var(--text-secondary);
-  }
-
-  /* SKILLS BOX */
-  .skills-box {
-    background: #0f172a;
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    padding: 24px;
-  }
-
-  .skills-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    gap: 20px;
-  }
-
-  .skills-row:last-child {
-    border-bottom: none;
-  }
-
-  html[dir="rtl"] .skills-row {
-    flex-direction: row;
-  }
-  html[dir="rtl"] .skill-category {
-    text-align: left;
-    font-weight: 700;
-    font-size: 15px;
-    color: var(--accent);
-    white-space: nowrap;
-  }
-  html[dir="rtl"] .skill-items {
-    text-align: right;
-    font-size: 14px;
-    color: var(--text-secondary);
-  }
-
-  html[dir="ltr"] .skills-row {
-    flex-direction: row;
-  }
-  html[dir="ltr"] .skill-category {
-    text-align: left;
-    font-weight: 700;
-    font-size: 15px;
-    color: var(--accent);
-    white-space: nowrap;
-  }
-  html[dir="ltr"] .skill-items {
-    text-align: left;
-    font-size: 14px;
-    color: var(--text-secondary);
-  }
-
-  /* PROJECTS SECTION DESIGN */
-  .projects-container {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .project-item-modern {
-    background: #0f172a;
-    border: 1px solid var(--card-border);
-    border-radius: 14px;
-    padding: 24px;
-    display: grid;
-    grid-template-columns: 180px 1fr;
-    gap: 24px;
-    align-items: center;
-    transition: all 0.2s ease;
-  }
-
-  .project-item-modern:hover {
-    border-color: var(--accent);
-    transform: translateY(-2px);
-  }
-
-  .project-thumb {
-    width: 100%;
-    height: 120px;
-    border-radius: 10px;
-    object-fit: cover;
-    border: 1px solid var(--card-border);
-    background: #000;
-  }
-
-  .project-content h3 {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 8px;
-  }
-
-  .project-content p {
-    font-size: 14px;
-    color: var(--text-secondary);
-    margin-bottom: 14px;
-  }
-
-  .project-tech-tags {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .tech-tag {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--accent);
-    background: var(--accent-glow);
-    padding: 3px 10px;
-    border-radius: 6px;
-  }
-
-  /* TIMELINE / LIST ITEMS */
-  .experience-item {
-    background: #0f172a;
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    padding: 24px;
-    margin-bottom: 16px;
-  }
-
-  .experience-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 8px;
-  }
-
-  .experience-title {
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--text-primary);
-  }
-
-  .experience-date {
-    font-size: 13px;
-    color: var(--accent);
-    font-weight: 600;
-    background: var(--accent-glow);
-    padding: 2px 10px;
-    border-radius: 6px;
-  }
-
-  .experience-org {
-    font-size: 14px;
-    color: var(--text-secondary);
-    font-weight: 600;
-    margin-bottom: 10px;
-  }
-
-  .experience-desc {
-    font-size: 14px;
-    color: var(--text-secondary);
-  }
-
-  /* CERTIFICATIONS SLIDER */
-  .certs-slider-container {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
-
-  .certs-carousel {
-    display: flex;
-    gap: 20px;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    padding: 5px 2px 15px 2px;
-    width: 100%;
-    scrollbar-width: thin;
-    scrollbar-color: var(--accent) var(--card-bg);
-  }
-
-  .cert-item-card {
-    min-width: 280px;
-    max-width: 280px;
-    background: #0f172a;
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex-shrink: 0;
-  }
-
-  .slider-btn {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    color: var(--accent);
-    font-size: 16px;
-    padding: 10px 14px;
-    cursor: pointer;
-    border-radius: 8px;
-    transition: all 0.2s ease;
-    z-index: 10;
-    margin: 0 6px;
-  }
-
-  .slider-btn:hover {
-    background: var(--accent);
-    color: #0f172a;
-    border-color: var(--accent);
-  }
-
-  /* CONTACT SECTION */
-  .contact-wrapper {
-    background: #0f172a;
-    border: 1px solid var(--card-border);
-    border-radius: 14px;
-    padding: 30px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 24px;
-  }
-
-  .contact-avatar {
-    width: 90px;
-    height: 90px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid var(--accent);
-    padding: 3px;
-    background: var(--card-bg);
-  }
-
-  .contact-info p {
-    font-size: 16px;
-    color: var(--text-primary);
-    font-weight: 500;
-    margin-bottom: 8px;
-  }
-
-  .contact-info span {
-    font-size: 14px;
-    color: var(--text-secondary);
-  }
-
-  .contact-social-buttons {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .social-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 24px;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 14px;
-    text-decoration: none;
-    transition: all 0.2s ease;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--card-border);
-    color: var(--text-primary);
-  }
-
-  .social-btn:hover {
-    background: var(--accent-glow);
-    border-color: var(--accent);
-    color: var(--accent);
-    transform: translateY(-2px);
-  }
-
-  @media (max-width: 950px) {
-    .navbar { justify-content: center; text-align: center; }
-    .nav-links { justify-content: center; }
-  }
-
-  @media (max-width: 850px) {
-    .hero-grid { grid-template-columns: 1fr; text-align: center; justify-items: center; }
-    .btn-group { justify-content: center; }
-    .skills-row { flex-direction: column !important; align-items: flex-start !important; gap: 8px; }
-    .skill-category, .skill-items { text-align: inherit !important; }
-    .project-item-modern { grid-template-columns: 1fr; text-align: center; justify-items: center; }
-    .project-tech-tags { justify-content: center; }
-  }
+@media (max-width:900px){
+  .hero .top,.chal,.feat{grid-template-columns:minmax(0,1fr)}
+  .frame{width:min(100%,380px)}
+  .hi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hi div:nth-child(3){border-inline-start:0}
+  .hi div:nth-child(n+3){border-top:1px solid rgba(244,237,227,.15)}
+  .p1{inset-inline-end:-2%}.p2{inset-inline-end:-2%}
+}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:460px){.card{grid-template-columns:minmax(0,1fr)}.card img,.card .ph{min-height:0;aspect-ratio:4/3}}
+@media (max-width:560px){
+  .contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .links{order:3;width:100%;margin-inline-start:0}
+  #lang{margin-inline-start:auto}
+  .sec .wrap{padding-inline-start:calc(16px + 30px)}
+  .sec h2::before{inset-inline-start:-30px;width:12px;height:12px}
+  .leds{gap:3px}
+  .row{grid-template-columns:52px minmax(0,1fr);padding:16px}
+  .medal{width:52px;height:52px;font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}.lcd span:last-child::after{animation:none}}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
 </style>
 </head>
 <body>
 
-<!-- NAVIGATION BAR -->
-<div class="navbar-container">
-  <nav class="navbar">
-    <a href="#" class="nav-brand">
-      <span class="dot"></span> <span data-en="Noorah Bakhil" data-ar="نوره باخيل">نوره باخيل</span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="#about" data-en="About" data-ar="النبذة">النبذة</a></li>
-      <li><a href="#education" data-en="Education" data-ar="التعليم">التعليم</a></li>
-      <li><a href="#skills" data-en="Skills" data-ar="المهارات">المهارات</a></li>
-      <li><a href="#projects" data-en="Projects" data-ar="المشاريع">المشاريع</a></li>
-      <li><a href="#certs" data-en="Certifications" data-ar="الشهادات">الشهادات</a></li>
-      <li><a href="#leadership" data-en="Leadership" data-ar="القيادة">القيادة</a></li>
-      <li><a href="#volunteering" data-en="Volunteering" data-ar="التطوع">التطوع</a></li>
-      <li><a href="#awards" data-en="Awards" data-ar="الجوائز">الجوائز</a></li>
-      <li><a href="#contact" class="nav-cta" data-en="Contact" data-ar="تواصل">تواصل</a></li>
-    </ul>
-    <button class="lang-btn" id="langToggleBtn" onclick="toggleLanguage()">EN / عربي</button>
-  </nav>
-</div>
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand"><i class="led"></i><span data-en="Noorah Bakhil">نوره باخيل</span></a>
+    <div class="links">
+      <a href="#skills" data-en="Education">التعليم</a>
+      <a href="#certs" data-en="Certificates">الشهادات</a>
+      <a href="#projects" data-en="Projects">المشاريع</a>
+      <a href="#awards" data-en="Awards">الجوائز</a>
+      <a href="#experience" data-en="Experience">الخبرات</a>
+      <a href="#contact" data-en="Contact">تواصل</a>
+    </div>
+    <button id="lang" type="button">English</button>
+  </div>
+</nav>
 
-<div class="container">
-
-  <!-- HERO SECTION -->
-  <div class="modern-card" id="about">
-    <span class="section-tag" data-en="ABOUT ME" data-ar="ABOUT ME">ABOUT ME</span>
-    <div class="hero-grid">
-      <div class="hero-img-box">
-        <img src="n.jpg" alt="Noorah Mohammed Bakhil">
+<header class="hero" id="top">
+  <div class="wrap top">
+    <div>
+      <div class="lcd" aria-hidden="true"><span>ENGINEER MODE: ON</span><span>&gt; building_</span></div>
+      <h1 data-en="Noorah Mohammed Bakhil">نوره محمد باخيل</h1>
+      <div class="role" data-en="Computer &amp; Network Engineering student · Umm Al-Qura University">طالبة هندسة حاسب وشبكات · جامعة أم القرى</div>
+      <p class="about" data-en="I turn ideas into working prototypes with embedded systems, IoT and AI.">أحوّل الأفكار إلى نماذج أولية تعمل باستخدام الأنظمة المدمجة وإنترنت الأشياء والذكاء الاصطناعي.</p>
+      <div class="btns">
+        <a href="#contact" class="btn dark" data-en="Get in touch">تواصل معي</a>
+        <a href="cv_NoorahBakhil.pdf" download class="btn ghost" data-en="Download CV">تحميل السيرة الذاتية</a>
       </div>
-      <div class="hero-content">
-        <h1 data-en="Noorah Mohammed Bakhil" data-ar="نوره محمد باخيل">نوره محمد باخيل</h1>
-        <div class="hero-subtitle" data-en="Computer Engineering & Networks Student — Umm Al-Qura University" data-ar="طالبة هندسة حاسب آلي وشبكات — جامعة أم القرى">طالبة هندسة حاسب آلي وشبكات — جامعة أم القرى</div>
-        <p class="hero-desc" data-en="Computer Engineering and Networks student at Umm Al-Qura University, passionate about Embedded Systems, Internet of Things (IoT), and Artificial Intelligence. Experienced in designing and implementing hardware-software integrated projects using Arduino and ESP32, combining smart technologies to solve real-world engineering problems. Aspiring to build innovative systems with a true impact." data-ar="طالبة هندسة حاسب وشبكات بجامعة أم القرى، مهتمة بالأنظمة المدمجة (Embedded Systems)، إنترنت الأشياء (IoT)، والذكاء الاصطناعي. أمتلك خبرة في تصميم وتنفيذ المشاريع التي تجمع بين العتاد والبرمجيات باستخدام Arduino وESP32، مع دمج التقنيات الذكية لتطوير حلول هندسية للمشكلات الواقعية. أسعى إلى المساهمة في بناء أنظمة مبتكرة ذات أثر حقيقي.">طالبة هندسة حاسب وشبكات بجامعة أم القرى، مهتمة بالأنظمة المدمجة (Embedded Systems)، إنترنت الأشياء (IoT)، والذكاء الاصطناعي. أمتلك خبرة في تصميم وتنفيذ المشاريع التي تجمع بين العتاد والبرمجيات باستخدام Arduino وESP32، مع دمج التقنيات الذكية لتطوير حلول هندسية للمشكلات الواقعية. أسعى إلى المساهمة في بناء أنظمة مبتكرة ذات أثر حقيقي.</p>
-        <div class="btn-group">
-          <a href="#contact" class="btn-modern btn-primary" data-en="Get in Touch" data-ar="تواصل معي">تواصل معي</a>
-          <a href="cv_NoorahBakhil.pdf" download class="btn-modern btn-secondary" data-en="Download CV" data-ar="تحميل السيرة الذاتية CV">تحميل السيرة الذاتية CV</a>
-        </div>
+    </div>
+    <div class="frame">
+      <img src="n.jpg" alt="Noorah at her electronics workbench">
+      <span class="pin p1"><i class="led"></i><span data-en="Embedded systems">الأنظمة المدمجة</span></span>
+      <span class="pin p2"><i class="led"></i><span data-en="IoT + AI">إنترنت الأشياء + AI</span></span>
+      <svg viewBox="0 0 150 150" aria-hidden="true"><g fill="none" stroke="#a3552b" stroke-width="3"><path d="M10 140 V100 L40 70 H90"/><path d="M30 140 V110 L50 90 H120"/></g><g fill="#a3552b"><circle cx="90" cy="70" r="6"/><circle cx="120" cy="90" r="6"/></g></svg>
+    </div>
+  </div>
+  <div class="wrap" style="padding-bottom:24px">
+    <div class="hi">
+      <div><b data-en="6th">السادس</b><span data-en="MiyahThon 3 · Rayyan">مياهثون 3 · ريّان</span></div>
+      <div><b data-en="2nd">الثاني</b><span data-en="Impactathon">هاكاثون إمباكتثون</span></div>
+      <div><b>3</b><span data-en="Hackathon finals">مرات تأهل لنهائيات هاكاثون</span></div>
+      <div><b>12/100</b><span data-en="Projects challenge">تحدي الـ 100 مشروع</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- EDUCATION + SKILLS -->
+<section class="sec" id="skills">
+  <div class="wrap">
+    <h2><small aria-hidden="true">&gt; skills</small><span data-en="Education &amp; skills">التعليم والمهارات</span></h2>
+    <div class="cols">
+      <div class="edu">
+        <div class="d" style="color:var(--rose);font-weight:600" data-en="2023 – present · expected graduation 2028">2023 – حتى الآن · التخرج المتوقع 2028</div>
+        <h3 data-en="B.Sc. Computer &amp; Network Engineering">بكالوريوس هندسة الحاسب والشبكات</h3>
+        <div class="o" data-en="Umm Al-Qura University, Makkah">جامعة أم القرى، مكة المكرمة</div>
+      </div>
+      <div class="sk">
+        <h3 data-en="Programming">البرمجة</h3>
+        <div><span>C++</span><span>Python</span><span>Java</span><span>PHP (Laravel)</span></div>
+        <h3 data-en="Embedded systems &amp; IoT">الأنظمة المدمجة وإنترنت الأشياء</h3>
+        <div><span>Arduino</span><span>ESP32</span><span data-en="Sensor integration">ربط الحساسات</span><span data-en="IoT architecture">معمارية IoT</span></div>
+        <h3 data-en="Networking &amp; tools">الشبكات والأدوات</h3>
+        <div><span data-en="Computer networking">شبكات الحاسب</span><span>Cisco Packet Tracer</span><span>Arduino IDE</span></div>
+        <h3 data-en="Soft skills">المهارات الشخصية</h3>
+        <div><span data-en="Leadership">القيادة</span><span data-en="Teamwork">العمل الجماعي</span><span data-en="Problem solving">حل المشكلات</span><span data-en="Communication">التواصل</span><span data-en="Time management">إدارة الوقت</span></div>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- EDUCATION -->
-  <div class="modern-card" id="education">
-    <span class="section-tag" data-en="ACADEMIC BACKGROUND" data-ar="ACADEMIC BACKGROUND">ACADEMIC BACKGROUND</span>
-    <div class="section-title" data-en="Education" data-ar="التعليم">التعليم</div>
 
-    <div class="experience-item">
-      <div class="experience-header">
-        <div class="experience-title" data-en="B.Sc. in Computer Engineering and Networks" data-ar="بكالوريوس هندسة حاسب آلي وشبكات">بكالوريوس هندسة حاسب آلي وشبكات</div>
-        <div class="experience-date" data-en="2023 – Present" data-ar="2023 – حتى الآن">2023 – حتى الآن</div>
-      </div>
-      <div class="experience-org" data-en="Umm Al-Qura University" data-ar="جامعة أم القرى">جامعة أم القرى</div>
+
+<!-- CERTIFICATES -->
+<section class="sec" id="certs">
+  <div class="wrap">
+    <div class="certhead">
+      <h2><small aria-hidden="true">&gt; certificates</small><span data-en="Certificates &amp; courses">الشهادات والدورات</span></h2>
+      <div class="arrows"><button type="button" id="prev" aria-label="Previous">&#8594;</button><button type="button" id="next" aria-label="Next">&#8592;</button></div>
+    </div>
+    <div class="track" id="track">
+      <div class="cert"><div class="d" data-en="Dec 2026">ديسمبر 2026</div><h3 data-en="Electronics Soldering Fundamentals Workshop">ورشة أساسيات اللحام الإلكتروني</h3><div class="o" data-en="Engineering Club – Umm Al-Qura University">نادي الهندسة – جامعة أم القرى</div></div>
+      <div class="cert"><div class="d" data-en="Oct 2026">أكتوبر 2026</div><h3 data-en="MiyahThon 3 Bootcamp">المعسكر التدريبي لمياهثون 3</h3><div class="o" data-en="Saudi Water Innovation Center">مركز الابتكار السعودي للمياه</div></div>
+      <div class="cert"><div class="d" data-en="Jul 2026">يوليو 2026</div><h3 data-en="AI Training Hackathon">هاكاثون التدريب على الذكاء الاصطناعي</h3><div class="o">KANZ AI</div></div>
+      <div class="cert"><div class="d" data-en="Apr 2026">أبريل 2026</div><h3 data-en="Introduction to Semiconductors &amp; Chip Design">مقدمة في أشباه الموصلات وأساسيات تصميم الرقائق</h3><div class="o">Academy32</div></div>
+      <div class="cert"><div class="d" data-en="Mar 2026">مارس 2026</div><h3 data-en="Web Development with PHP Laravel">تطوير مواقع الويب باستخدام PHP Laravel</h3><div class="o" data-en="Tuwaiq Academy">أكاديمية طويق</div></div>
+      <div class="cert"><div class="d" data-en="Feb 2026">فبراير 2026</div><h3 data-en="Professional Drones Workshop">الورشة الاحترافية في عالم الدرونز</h3><div class="o">Prehake</div></div>
+      <div class="cert"><div class="d" data-en="Jan 2026">يناير 2026</div><h3>Introduction to Artificial Intelligence</h3><div class="o">KAUST Academy</div></div>
+      <div class="cert"><div class="d" data-en="Jan 2026">يناير 2026</div><h3 data-en="Introduction to IoT">مقدمة في إنترنت الأشياء</h3><div class="o" data-en="Satr Platform">منصة سطر</div></div>
+      <div class="cert"><div class="d" data-en="Nov 2025">نوفمبر 2025</div><h3>IBM AI Learning Plan</h3><div class="o">EYOUTH</div></div>
+      <div class="cert"><div class="d" data-en="Nov 2025">نوفمبر 2025</div><h3 data-en="Python (all levels)">لغة Python (جميع المستويات)</h3><div class="o">Coursera</div></div>
+      <div class="cert"><div class="d" data-en="Oct 2025">أكتوبر 2025</div><h3 data-en="C++ (all levels)">لغة C++ (جميع المستويات)</h3><div class="o" data-en="Satr Academy">أكاديمية سطر</div></div>
+      <div class="cert"><div class="d" data-en="Sep 2025">سبتمبر 2025</div><h3>Microsoft Azure Fundamentals &amp; Governance</h3><div class="o">Elevate Women</div></div>
+      <div class="cert"><div class="d" data-en="Aug 2025">أغسطس 2025</div><h3>Computer Vision</h3><div class="o">AI Pioneers</div></div>
+      <div class="cert"><div class="d" data-en="Jul 2025">يوليو 2025</div><h3 data-en="PRE-AI Bootcamp (3 days)">معسكر PRE-AI (3 أيام)</h3><div class="o" data-en="PreHack &amp; AI Pioneers Club">PreHack ونادي AI Pioneers</div></div>
+      <div class="cert"><div class="d" data-en="Dec 2024">ديسمبر 2024</div><h3 data-en="Network Programming">برمجة الشبكات</h3><div class="o" data-en="Satr Academy">أكاديمية سطر</div></div>
     </div>
   </div>
+</section>
 
-  <!-- SKILLS -->
-  <div class="modern-card" id="skills">
-    <span class="section-tag" data-en="TECHNICAL & SOFT SKILLS" data-ar="TECHNICAL & SOFT SKILLS">TECHNICAL & SOFT SKILLS</span>
-    <div class="section-title" data-en="Technical & Soft Skills" data-ar="المهارات التقنية والشخصية">المهارات التقنية والشخصية</div>
-    
-    <div class="skills-box">
-      <div class="skills-row">
-        <div class="skill-category" data-en="Programming Languages:" data-ar="لغات البرمجة:">لغات البرمجة:</div>
-        <div class="skill-items" data-en="C++, Python, Java, PHP (Laravel)" data-ar="C++, Python, Java, PHP (Laravel)">C++, Python, Java, PHP (Laravel)</div>
-      </div>
-      <div class="skills-row">
-        <div class="skill-category" data-en="Embedded Systems & IoT:" data-ar="الأنظمة المدمجة وإنترنت الأشياء:">الأنظمة المدمجة وإنترنت الأشياء:</div>
-        <div class="skill-items" data-en="ESP32, Arduino, IoT Architecture, Sensors Integration" data-ar="ESP32, Arduino, IoT Architecture, Sensors Integration">ESP32, Arduino, IoT Architecture, Sensors Integration</div>
-      </div>
-      <div class="skills-row">
-        <div class="skill-category" data-en="Networking & Tools:" data-ar="الشبكات والأدوات:">الشبكات والأدوات:</div>
-        <div class="skill-items" data-en="Computer Networking, Cisco Packet Tracer, Arduino IDE" data-ar="Computer Networking, Cisco Packet Tracer, Arduino IDE">Computer Networking, Cisco Packet Tracer, Arduino IDE</div>
-      </div>
-      <div class="skills-row">
-        <div class="skill-category" data-en="Soft Skills:" data-ar="المهارات الشخصية:">المهارات الشخصية:</div>
-        <div class="skill-items" data-en="Leadership & Management, Teamwork, Engineering Problem Solving, Effective Communication, Time Management" data-ar="القيادة والإدارة، العمل الجماعي، حل المشكلات الهندسية، التواصل الفعّال، إدارة الوقت">القيادة والإدارة، العمل الجماعي، حل المشكلات الهندسية، التواصل الفعّال، إدارة الوقت</div>
-      </div>
-    </div>
-  </div>
+<!-- PROJECTS -->
+<section class="sec" id="projects">
+  <div class="wrap">
+    <h2><small aria-hidden="true">&gt; projects</small><span data-en="Projects">المشاريع</span></h2>
 
-  <!-- PROJECTS -->
-  <div class="modern-card" id="projects">
-    <span class="section-tag" data-en="FEATURED WORK" data-ar="FEATURED WORK">FEATURED WORK</span>
-    <div class="section-title" data-en="Projects" data-ar="المشاريع">المشاريع</div>
-
-    <div style="background: #0f172a; border: 1px solid var(--card-border); padding: 24px; border-radius: 12px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+    <div class="chal">
       <div>
-        <h3 style="font-size: 18px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px;" data-en="100 Projects Initiative" data-ar="مبادرة 100 مشروع">مبادرة 100 مشروع</h3>
-        <p style="font-size: 14px; color: var(--text-secondary);" data-en="A personal initiative to build 100 engineering projects in embedded systems and IoT, documenting the journey and sharing all development stages." data-ar="مبادرة شخصية لبناء 100 مشروع هندسي في الأنظمة المدمجة، وإنترنت الأشياء مع توثيق الرحلة ومشاركة جميع مراحل التطوير.">مبادرة شخصية لبناء 100 مشروع هندسي في الأنظمة المدمجة، وإنترنت الأشياء مع توثيق الرحلة ومشاركة جميع مراحل التطوير.</p>
+        <div class="n">12 <small>/ 100</small></div>
+        <h3 data-en="The 100 Projects challenge">تحدي الـ 100 مشروع</h3>
+        <p data-en="A personal initiative to build 100 engineering projects in embedded systems and IoT, sharing every stage along the way.">مبادرة شخصية لبناء 100 مشروع هندسي في الأنظمة المدمجة وإنترنت الأشياء، مع مشاركة كل مراحل التطوير أولاً بأول.</p>
+        <a href="https://x.com/_noorah87?s=11" target="_blank" rel="noopener" data-en="Follow the journey on X ←">تابع الرحلة على X ←</a>
       </div>
-      <div style="display: flex; align-items: center; gap: 15px;">
-        <div style="text-align: left;">
-          <div style="font-size: 12px; color: var(--accent); font-weight: 600;" data-en="Progress: 12 / 100" data-ar="التقدم: 12 / 100">التقدم: 12 / 100</div>
-          <div style="font-size: 11px; color: var(--text-secondary);" data-en="12% Completed" data-ar="12% مكتمل">12% مكتمل</div>
-        </div>
-        <a href="https://x.com/_noorah87?s=11" target="_blank" class="btn-modern btn-secondary" style="font-size: 13px; padding: 8px 14px;" data-en="Follow on X" data-ar="متابعة المبادرة على X">متابعة المبادرة على X</a>
-      </div>
+      <div class="leds" id="leds" role="img" aria-label="12 of 100 projects completed"></div>
     </div>
 
-    <div class="projects-container">
-      <div class="project-item-modern">
-        <img src="Rayyan.jpg" alt="Rayyan Smart Irrigation System" class="project-thumb">
-        <div class="project-content">
-          <h3 data-en="Rayyan – AI Smart Irrigation System" data-ar="ريّان – نظام ري ذكي بالذكاء الاصطناعي">ريّان – نظام ري ذكي بالذكاء الاصطناعي</h3>
-          <p data-en="A team project for MiyahThon 3 (Saudi Water Innovation Center), Sep – Dec 2026, which placed 6th. An ESP32 and IoT prototype that monitors soil moisture, water flow, and environmental conditions, then uses an AI model to predict water needs and support irrigation decisions. My role: building the prototype, wiring the sensors, and running the AI model and interfaces on the ESP32." data-ar="مشروع جماعي ضمن مياهثون 3 (مركز الابتكار السعودي للمياه) من سبتمبر إلى ديسمبر 2026، وحقق المركز السادس. نموذج أولي يعتمد على ESP32 وإنترنت الأشياء لمراقبة رطوبة التربة وتدفق المياه والظروف البيئية، ويستخدم نموذج ذكاء اصطناعي للتنبؤ باحتياج المياه ودعم قرارات الري. دوري: بناء النموذج الأولي وتوصيل الحساسات وتشغيل نموذج الذكاء الاصطناعي والواجهات على ESP32.">مشروع جماعي ضمن مياهثون 3 (مركز الابتكار السعودي للمياه) من سبتمبر إلى ديسمبر 2026، وحقق المركز السادس. نموذج أولي يعتمد على ESP32 وإنترنت الأشياء لمراقبة رطوبة التربة وتدفق المياه والظروف البيئية، ويستخدم نموذج ذكاء اصطناعي للتنبؤ باحتياج المياه ودعم قرارات الري. دوري: بناء النموذج الأولي وتوصيل الحساسات وتشغيل نموذج الذكاء الاصطناعي والواجهات على ESP32.</p>
-          <div class="project-tech-tags">
-            <span class="tech-tag">ESP32</span>
-            <span class="tech-tag">IoT</span>
-            <span class="tech-tag">AI</span>
-            <span class="tech-tag" data-en="6th Place" data-ar="المركز السادس">المركز السادس</span>
-          </div>
-        </div>
+    <article class="feat">
+      <img src="Rayyan.jpg" alt="Rayyan smart irrigation prototype next to the MiyahThon 6th place trophy">
+      <div>
+        <span class="place" data-en="6th place · MiyahThon 3">المركز السادس · مياهثون 3</span>
+        <h3 data-en="Rayyan – AI smart irrigation system">ريّان – نظام ري ذكي بالذكاء الاصطناعي</h3>
+        <p data-en="A team project for MiyahThon 3 by the Saudi Water Innovation Center (Sep – Dec 2026). An ESP32 and IoT prototype that monitors soil moisture, water flow and environmental conditions, then uses an AI model to predict water needs and support irrigation decisions. My role: building the prototype, wiring the sensors, and running the AI model and interfaces on the ESP32.">مشروع جماعي ضمن مياهثون 3 من مركز الابتكار السعودي للمياه (سبتمبر – ديسمبر 2026). نموذج أولي يعتمد على ESP32 وإنترنت الأشياء لمراقبة رطوبة التربة وتدفق المياه والظروف البيئية، ويستخدم نموذج ذكاء اصطناعي للتنبؤ باحتياج المياه ودعم قرارات الري. دوري: بناء النموذج الأولي وتوصيل الحساسات وتشغيل نموذج الذكاء الاصطناعي والواجهات على ESP32.</p>
+        <div class="tags"><span>ESP32</span><span>IoT</span><span>AI</span></div>
       </div>
+    </article>
 
-      <div class="project-item-modern">
-        <div class="project-thumb" style="display:flex;align-items:center;justify-content:center;font-size:44px;background:linear-gradient(135deg,#1e3a8a,#14532d);">♻️</div>
-        <div class="project-content">
-          <h3 data-en="Smart Waste-Sorting Bin" data-ar="الحاوية الذكية لفرز النفايات">الحاوية الذكية لفرز النفايات</h3>
-          <p data-en="A team prototype built at Athar Hackathon (King Abdulaziz University, Oct 2025) that automatically sorts waste by type. The team reached the finals." data-ar="نموذج أولي جماعي في هاكاثون أثر (جامعة الملك عبدالعزيز، أكتوبر 2025) يفرز النفايات تلقائياً حسب نوعها، ووصل الفريق للتصفيات النهائية.">نموذج أولي جماعي في هاكاثون أثر (جامعة الملك عبدالعزيز، أكتوبر 2025) يفرز النفايات تلقائياً حسب نوعها، ووصل الفريق للتصفيات النهائية.</p>
-          <div class="project-tech-tags">
-            <span class="tech-tag" data-en="Prototype" data-ar="نموذج أولي">نموذج أولي</span>
-            <span class="tech-tag" data-en="Finalist" data-ar="متأهل للنهائي">متأهل للنهائي</span>
-          </div>
+    <div class="grid">
+      <article class="card">
+        <img src="Smart Air Monitoring System.jpg" alt="Smart Air Monitoring System">
+        <div class="t">
+          <h3 data-en="Smart Air Monitoring System">نظام مراقبة جودة الهواء الذكي</h3>
+          <p data-en="Measures temperature, humidity and gases with Arduino and sensors, and shows the readings live on a web dashboard built with PHP Laravel.">يقيس الحرارة والرطوبة والغازات باستخدام Arduino والحساسات، ويعرض القراءات مباشرة على لوحة تحكم ويب مبنية بـ PHP Laravel.</p>
+          <div class="tags"><span>Arduino</span><span>Sensors</span><span>Laravel</span></div>
         </div>
+      </article>
+      <article class="card">
+        <img src="Emotion Detection System.jpg" alt="Emotion Detection System">
+        <div class="t">
+          <h3 data-en="Emotion Detection System">نظام التعرف على المشاعر</h3>
+          <p data-en="Recognises emotions from facial expressions with Python image processing and an ESP32, and shows the result on an LCD screen.">يتعرف على المشاعر من تعابير الوجه بمعالجة الصور في Python مع ESP32، ويعرض النتيجة على شاشة LCD.</p>
+          <div class="tags"><span>Python</span><span>ESP32</span><span>LCD</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="Smart Car Selection System.jpg" alt="Smart Car Selection System">
+        <div class="t">
+          <h3 data-en="Smart Car Selection System">نظام اختيار السيارات الذكي</h3>
+          <p data-en="An interactive car selection experience started by a sound sensor and driven by smart buttons.">تجربة تفاعلية لاختيار السيارات تبدأ بحساس صوت وتُدار بأزرار ذكية.</p>
+          <div class="tags"><span data-en="Sound sensor">حساس صوت</span><span data-en="Smart buttons">أزرار ذكية</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph">
+          <svg viewBox="0 0 120 120" width="150" height="150" aria-hidden="true">
+            <rect x="30" y="40" width="60" height="62" rx="6" fill="#fbf8f2"/><rect x="30" y="40" width="20" height="62" rx="6" fill="#e9dfd0"/>
+            <rect x="24" y="30" width="72" height="12" rx="4" fill="#3a2a20"/><rect x="50" y="22" width="20" height="10" rx="3" fill="#3a2a20"/>
+            <circle cx="60" cy="66" r="9" fill="#a3552b"/><path d="M42 84h36" stroke="#d9a074" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="t">
+          <h3 data-en="Smart Waste-Sorting Bin">الحاوية الذكية لفرز النفايات</h3>
+          <p data-en="A team prototype built at Athar Hackathon (King Abdulaziz University, Oct 2025) that sorts waste by type automatically. The team reached the finals.">نموذج أولي جماعي في هاكاثون أثر (جامعة الملك عبدالعزيز، أكتوبر 2025) يفرز النفايات تلقائياً حسب نوعها، ووصل الفريق للنهائيات.</p>
+          <div class="tags"><span data-en="Prototype">نموذج أولي</span><span data-en="Finalist">متأهل للنهائي</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section class="sec" id="awards">
+  <div class="wrap">
+    <h2><small aria-hidden="true">&gt; awards</small><span data-en="Honors &amp; awards">الجوائز والإنجازات</span></h2>
+    <div class="aw">
+      <div class="row"><div class="medal hot">6</div><div><div class="d" data-en="Dec 2026">ديسمبر 2026</div><h3 data-en="6th place – MiyahThon 3">المركز السادس – مياهثون 3</h3><div class="o" data-en="Saudi Water Innovation Center · Rayyan project">مركز الابتكار السعودي للمياه · مشروع ريّان</div></div></div>
+      <div class="row"><div class="medal hot">2</div><div><div class="d" data-en="Dec 2025">ديسمبر 2025</div><h3 data-en="2nd place – Impactathon">المركز الثاني – هاكاثون إمباكتثون</h3><div class="o" data-en="Namothaj Association · a model that analyses data and generates smart evaluations for non-profits">جمعية نموذج · نموذج يحلل البيانات ويولّد تقييمات ذكية للجمعيات غير الربحية</div></div></div>
+      <div class="row"><div class="medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg></div><div><div class="d">2025 – 2026</div><h3 data-en="Best Scientific Team award">جائزة أفضل فريق علمي</h3><div class="o" data-en="Scientific Committee, Computer Club · Umm Al-Qura University">اللجنة العلمية، نادي الحاسبات · جامعة أم القرى</div></div></div>
+      <div class="row"><div class="medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg></div><div><div class="d">2025 – 2026</div><h3 data-en="Star of the Term">نجمة الترم</h3><div class="o" data-en="Computer Club · Umm Al-Qura University">نادي الحاسبات · جامعة أم القرى</div></div></div>
+      <div class="row"><div class="medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4h10v5a5 5 0 0 1-10 0zM5 5H3v2a4 4 0 0 0 4 4M19 5h2v2a4 4 0 0 1-4 4M12 14v4M8 21h8"/></svg></div><div><div class="d" data-en="Jul 2026">يوليو 2026</div><h3 data-en="Finalist – Amad Hackathon">متأهلة للنهائي – هاكاثون أمد</h3><div class="o" data-en="Tuwaiq Academy · UI designer for the team">أكاديمية طويق · مصممة واجهات الفريق</div></div></div>
+      <div class="row"><div class="medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4h10v5a5 5 0 0 1-10 0zM5 5H3v2a4 4 0 0 0 4 4M19 5h2v2a4 4 0 0 1-4 4M12 14v4M8 21h8"/></svg></div><div><div class="d" data-en="Oct 2025">أكتوبر 2025</div><h3 data-en="Finalist – Athar Hackathon">متأهلة للنهائي – هاكاثون أثر</h3><div class="o" data-en="King Abdulaziz University · Smart waste-sorting bin">جامعة الملك عبدالعزيز · الحاوية الذكية لفرز النفايات</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="sec" id="experience">
+  <div class="wrap">
+    <h2><small aria-hidden="true">&gt; experience</small><span data-en="Leadership &amp; volunteering">القيادة والتطوع</span></h2>
+    <div class="cols">
+      <div class="box">
+        <h3 class="sub" data-en="Leadership">القيادة</h3>
+        <div class="it"><div class="d" data-en="Nov 2025 – Jun 2026">نوفمبر 2025 – يونيو 2026</div><h4 data-en="Computer &amp; Network Engineering Team Leader – Scientific Committee">قائدة فريق هندسة الحاسب والشبكات – اللجنة العلمية</h4><div class="o" data-en="Computer Club · Umm Al-Qura University">نادي الحاسبات · جامعة أم القرى</div><p data-en="Led the team, coordinated tasks, and organised workshops and learning programmes for CNE students. The team won the Best Scientific Team award.">قيادة الفريق وتنسيق المهام وتنظيم الورش والبرامج التعليمية لطلبة هندسة الحاسب والشبكات، وحصل الفريق على جائزة أفضل فريق علمي.</p></div>
+        <div class="it"><div class="d" data-en="May 2026">مايو 2026</div><h4 data-en="Executive Team Member – Digital Rainbow exhibition">عضوة الفريق التنفيذي – معرض Digital Rainbow</h4><div class="o" data-en="Computer Club · Umm Al-Qura University">نادي الحاسبات · جامعة أم القرى</div><p data-en="Responsible for the CNE booth and its projects, presenting IoT applications across several fields.">مسؤولة عن بوث هندسة الحاسب والشبكات ومشاريعه، وعرض تطبيقات إنترنت الأشياء في مجالات متعددة.</p></div>
+        <div class="it"><div class="d" data-en="Feb 2026">فبراير 2026</div><h4 data-en="Workshop presenter – ARB">مقدّمة ورشة ARB</h4><div class="o" data-en="Computer Club · online on Microsoft Teams, 15–16 Feb">نادي الحاسبات · عن بُعد عبر Teams، 15–16 فبراير</div></div>
       </div>
-
-      <div class="project-item-modern">
-        <img src="Smart Air Monitoring System.jpg" alt="Smart Air Monitoring System" class="project-thumb">
-        <div class="project-content">
-          <h3 data-en="Smart Air Monitoring System" data-ar="نظام مراقبة جودة الهواء الذكي">نظام مراقبة جودة الهواء الذكي</h3>
-          <p data-en="An IoT-based system to monitor air quality using Arduino and environmental sensors, collecting temperature, humidity, and gas readings and displaying them via a live web dashboard." data-ar="نظام قائم على إنترنت الأشياء لمراقبة جودة الهواء باستخدام Arduino والحساسات البيئية مع جمع قراءات الحرارة والرطوبة والغازات وعرضها عبر لوحة تحكم ويب مباشرة.">نظام قائم على إنترنت الأشياء لمراقبة جودة الهواء باستخدام Arduino والحساسات البيئية مع جمع قراءات الحرارة والرطوبة والغازات وعرضها عبر لوحة تحكم ويب مباشرة.</p>
-          <div class="project-tech-tags">
-            <span class="tech-tag">Arduino</span>
-            <span class="tech-tag">IoT Sensors</span>
-            <span class="tech-tag">PHP Laravel</span>
-            <span class="tech-tag">Web Dashboard</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-item-modern">
-        <img src="Emotion Detection System.jpg" alt="Emotion Detection System" class="project-thumb">
-        <div class="project-content">
-          <h3 data-en="Emotion Detection System" data-ar="نظام التعرف على المشاعر">نظام التعرف على المشاعر</h3>
-          <p data-en="An emotion recognition system from facial expressions using Python and ESP32 with image processing to detect emotions and display results on an LCD screen." data-ar="نظام للتعرف على المشاعر من تعابير الوجه باستخدام Python وESP32 مع معالجة الصور وتحديد المشاعر وعرض النتائج على شاشة LCD.">نظام للتعرف على المشاعر من تعابير الوجه باستخدام Python وESP32 مع معالجة الصور وتحديد المشاعر وعرض النتائج على شاشة LCD.</p>
-          <div class="project-tech-tags">
-            <span class="tech-tag">Python</span>
-            <span class="tech-tag">ESP32</span>
-            <span class="tech-tag">LCD Display</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-item-modern">
-        <img src="Smart Car Selection System.jpg" alt="Smart Car Selection System" class="project-thumb">
-        <div class="project-content">
-          <h3 data-en="Smart Car Selection System" data-ar="نظام اختيار السيارات الذكي">نظام اختيار السيارات الذكي</h3>
-          <p data-en="An interactive system allowing users to select cars and view details using a sound sensor and smart buttons, integrating audio interaction for a smart experience." data-ar="نظام تفاعلي يتيح للمستخدم اختيار السيارات واستعراض تفاصيلها باستخدام حساس صوت وأزرار ذكية يدمج التفاعل الصوتي لتقديم تجربة ذكية.">نظام تفاعلي يتيح للمستخدم اختيار السيارات واستعراض تفاصيلها باستخدام حساس صوت وأزرار ذكية يدمج التفاعل الصوتي لتقديم تجربة ذكية.</p>
-          <div class="project-tech-tags">
-            <span class="tech-tag">Sound Sensor</span>
-            <span class="tech-tag">Smart Buttons</span>
-            <span class="tech-tag">Interactive UI</span>
-          </div>
-        </div>
+      <div class="box">
+        <h3 class="sub" data-en="Volunteering">التطوع</h3>
+        <div class="it"><div class="d" data-en="May – Dec 2025">مايو – ديسمبر 2025</div><h4 data-en="Content Writer">كاتبة محتوى</h4><div class="o" data-en="KEBTAR Community">مجتمع كبتار</div><p data-en="Writing technical and educational content for the community.">كتابة وصياغة المحتوى التقني والمعرفي للمجتمع.</p></div>
+        <div class="it"><div class="d">2026</div><h4 data-en="Co-author – Al-Hasoubi Newsletter, Issue 30">مشاركة في كتابة نشرة الحاسوبي – العدد 30</h4><div class="o" data-en="Al-Hasoubi Newsletter – Computer Club, Umm Al-Qura University">نشرة الحاسوبي – نادي الحاسبات، جامعة أم القرى</div></div>
+        <div class="it"><div class="d" data-en="Jul 2025">يوليو 2025</div><h4 data-en="Website &amp; content for the CNE major">تطوير موقع وكتابة محتوى تخصص هندسة الحاسب والشبكات</h4><div class="o" data-en="Manar Initiative">مبادرة منار</div></div>
+        <div class="it"><div class="d" data-en="Dec 2025">ديسمبر 2025</div><h4 data-en="Speaker at the College of Computing booth">متحدثة في بوث كلية الحاسبات</h4><div class="o" data-en="Umm Al-Qura University · Volunteering Day">جامعة أم القرى · يوم التطوع</div></div>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- CERTIFICATIONS -->
-  <div class="modern-card" id="certs">
-    <span class="section-tag" data-en="CERTIFICATIONS" data-ar="CERTIFICATIONS">CERTIFICATIONS</span>
-    <div class="section-title" data-en="Certifications & Courses" data-ar="الشهادات والدورات">الشهادات والدورات</div>
 
-    <div class="certs-slider-container">
-      <button class="slider-btn" onclick="document.getElementById('certsCarousel').scrollBy({left: -300, behavior: 'smooth'})">&#10094;</button>
-      
-      <div class="certs-carousel" id="certsCarousel">
-        <div class="cert-item-card">
-          <div>
-            <div style="font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px;" data-en="December 2026" data-ar="ديسمبر 2026">ديسمبر 2026</div>
-            <div style="font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;" data-en="Electronics Soldering Fundamentals Workshop" data-ar="ورشة أساسيات اللحام الإلكتروني">ورشة أساسيات اللحام الإلكتروني</div>
-          </div>
-          <div style="font-size: 13px; color: var(--text-secondary); font-weight: 600;" data-en="Engineering Club" data-ar="نادي الهندسة">نادي الهندسة</div>
-        </div>
 
-        <div class="cert-item-card">
-          <div>
-            <div style="font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px;" data-en="October 2026" data-ar="أكتوبر 2026">أكتوبر 2026</div>
-            <div style="font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;" data-en="MiyahThon 3 Bootcamp" data-ar="المعسكر التدريبي لمياهثون 3">المعسكر التدريبي لمياهثون 3</div>
-          </div>
-          <div style="font-size: 13px; color: var(--text-secondary); font-weight: 600;" data-en="Saudi Water Innovation Center" data-ar="مركز الابتكار السعودي للمياه">مركز الابتكار السعودي للمياه</div>
-        </div>
+</main>
 
-        <div class="cert-item-card">
-          <div>
-            <div style="font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px;" data-en="July 2026" data-ar="يوليو 2026">يوليو 2026</div>
-            <div style="font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;" data-en="AI Training Hackathon" data-ar="هاكاثون التدريب على الذكاء الاصطناعي">هاكاثون التدريب على الذكاء الاصطناعي</div>
-          </div>
-          <div style="font-size: 13px; color: var(--text-secondary); font-weight: 600;" data-en="KANZ AI" data-ar="KANZ AI">KANZ AI</div>
-        </div>
-        <div class="cert-item-card">
-          <div>
-            <div style="font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px;" data-en="March 2026" data-ar="مارس 2026">مارس 2026</div>
-            <div style="font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;" data-en="Web Development Using PHP Laravel" data-ar="برنامج تطوير مواقع الويب باستخدام PHP Laravel">برنامج تطوير مواقع الويب باستخدام PHP Laravel</div>
-          </div>
-          <div style="font-size: 13px; color: var(--text-secondary); font-weight: 600;" data-en="Tuwaiq Academy" data-ar="أكاديمية طويق">أكاديمية طويق</div>
-        </div>
-
-        <div class="cert-item-card">
-          <div>
-            <div style="font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px;" data-en="April 2026" data-ar="أبريل 2026">أبريل 2026</div>
-            <div style="font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;" data-en="Introduction to Semiconductors & Chip Design Basics" data-ar="مقدمة في أشباه الموصلات وأساسيات تصميم الرقائق الإلكترونية">مقدمة في أشباه الموصلات وأساسيات تصميم الرقائق الإلكترونية</div>
-          </div>
-          <div style="font-size: 13px; color: var(--text-secondary); font-weight: 600;" data-en="Academy32" data-ar="Academy32">Academy32</div>
-        </div>
-
-        <div class="cert-item-card">
-          <div>
-            <div style="font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px;" data-en="February 2026" data-ar="فبراير 2026">فبراير 2026</div>
-            <div style="font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;" data-en="Professional Drones Workshop" data-ar="الورشة الاحترافية في عالم الدرونز">الورشة الاحترافية في عالم الدرونز</div>
-          </div>
-          <div style="font-size: 13px; color: var(--text-secondary); font-weight: 600;" data-en="Prehake" data-ar="Prehake">Prehake</div>
-        </div>
-
-        <div class="cert-item-card">
-          <div>
-            <div style="font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px;" data-en="January 2026" data-ar="يناير 2026">يناير 2026</div>
-            <div style="font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;" data-en="Introduction to Artificial Intelligence" data-ar="Introduction to Artificial Intelligence">Introduction to Artificial Intelligence</div>
-          </div>
-          <div style="font-size: 13px; color: var(--text-secondary); font-weight: 600;" data-en="KAUST Academy" data-ar="KAUST Academy">KAUST Academy</div>
-        </div>
-
-        <div class="cert-item-card">
-          <div>
-            <div style="font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px;" data-en="January 2026" data-ar="يناير 2026">يناير 2026</div>
-            <div style="font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;" data-en="Introduction to IoT" data-ar="مقدمة في إنترنت الأشياء (IoT)">مقدمة في إنترنت الأشياء (IoT)</div>
-          </div>
-          <div style="font-size: 13px; color: var(--text-secondary); font-weight: 600;" data-en="Satar Platform" data-ar="منصة سطر">منصة سطر</div>
-        </div>
-
-        <div class="cert-item-card">
-          <div>
-            <div style="font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px;" data-en="November 2025" data-ar="نوفمبر 2025">نوفمبر 2025</div>
-            <div style="font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;" data-en="EYOUTH Learning Plan" data-ar="EYOUTH Learning Plan">EYOUTH Learning Plan</div>
-          </div>
-          <div style="font-size: 13px; color: var(--text-secondary); font-weight: 600;" data-en="IBM" data-ar="IBM">IBM</div>
-        </div>
-
-        <div class="cert-item-card">
-          <div>
-            <div style="font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px;" data-en="November 2025" data-ar="نوفمبر 2025">نوفمبر 2025</div>
-            <div style="font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;" data-en="Python Language (All Levels)" data-ar="لغة Python (جميع المستويات)">لغة Python (جميع المستويات)</div>
-          </div>
-          <div style="font-size: 13px; color: var(--text-secondary); font-weight: 600;" data-en="Coursera" data-ar="Coursera">Coursera</div>
-        </div>
-
-        <div class="cert-item-card">
-          <div>
-            <div style="font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px;" data-en="October 2025" data-ar="أكتوبر 2025">أكتوبر 2025</div>
-            <div style="font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;" data-en="C++ Language (All Levels)" data-ar="لغة C++ (جميع المستويات)">لغة C++ (جميع المستويات)</div>
-          </div>
-          <div style="font-size: 13px; color: var(--text-secondary); font-weight: 600;" data-en="Satar Academy" data-ar="أكاديمية سطر">أكاديمية سطر</div>
-        </div>
-
-        <div class="cert-item-card">
-          <div>
-            <div style="font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px;" data-en="September 2025" data-ar="سبتمبر 2025">سبتمبر 2025</div>
-            <div style="font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;" data-en="Microsoft Azure Fundamentals & Governance" data-ar="Microsoft Azure Fundamentals & Describe Azure Management and Governance">Microsoft Azure Fundamentals & Describe Azure Management and Governance</div>
-          </div>
-          <div style="font-size: 13px; color: var(--text-secondary); font-weight: 600;" data-en="Elevate Women" data-ar="Elevate Women">Elevate Women</div>
-        </div>
-
-        <div class="cert-item-card">
-          <div>
-            <div style="font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px;" data-en="August 2025" data-ar="أغسطس 2025">أغسطس 2025</div>
-            <div style="font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;" data-en="Computer Vision" data-ar="Computer Vision">Computer Vision</div>
-          </div>
-          <div style="font-size: 13px; color: var(--text-secondary); font-weight: 600;" data-en="AI Pioneers" data-ar="AI Pioneers">AI Pioneers</div>
-        </div>
-
-        <div class="cert-item-card">
-          <div>
-            <div style="font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px;" data-en="July 2025" data-ar="يوليو 2025">يوليو 2025</div>
-            <div style="font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;" data-en="PRE-AI Bootcamp (3 days)" data-ar="معسكر PRE-AI (3 أيام)">معسكر PRE-AI (3 أيام)</div>
-          </div>
-          <div style="font-size: 13px; color: var(--text-secondary); font-weight: 600;" data-en="PreHack & AI Pioneers Club" data-ar="PreHack ونادي AI Pioneers">PreHack ونادي AI Pioneers</div>
-        </div>
-
-        <div class="cert-item-card">
-          <div>
-            <div style="font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px;" data-en="December 2024" data-ar="ديسمبر 2024">ديسمبر 2024</div>
-            <div style="font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;" data-en="Network Programming" data-ar="برمجة الشبكات">برمجة الشبكات</div>
-          </div>
-          <div style="font-size: 13px; color: var(--text-secondary); font-weight: 600;" data-en="Satar Academy" data-ar="أكاديمية سطر">أكاديمية سطر</div>
-        </div>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <img src="photo_2026-08-17_02-56-12.jpg" alt="Engineer mode on illustration">
+    <div>
+      <h2 data-en="Let's build something together">لنبنِ شيئاً معاً</h2>
+      <p data-en="Open to internships, work and collaborative projects in networks, IoT and embedded systems.">متاحة لفرص التدريب والعمل والمشاريع التعاونية في الشبكات وإنترنت الأشياء والأنظمة المدمجة.</p>
+      <div class="btns">
+        <a href="mailto:noorah.bakhil@gmail.com" class="btn dark" data-en="Email">البريد الإلكتروني</a>
+        <a href="https://www.linkedin.com/in/noorah-bakhil-93a59b30a/" target="_blank" rel="noopener" class="btn ghost">LinkedIn</a>
+        <a href="https://x.com/_noorah87?s=11" target="_blank" rel="noopener" class="btn ghost">X</a>
+        <a href="https://github.com/noorah20" target="_blank" rel="noopener" class="btn ghost">GitHub</a>
       </div>
-
-      <button class="slider-btn" onclick="document.getElementById('certsCarousel').scrollBy({left: 300, behavior: 'smooth'})">&#10095;</button>
+      <div class="mail">noorah.bakhil@gmail.com</div>
     </div>
   </div>
-
-  <!-- LEADERSHIP -->
-  <div class="modern-card" id="leadership">
-    <span class="section-tag" data-en="LEADERSHIP" data-ar="LEADERSHIP">LEADERSHIP</span>
-    <div class="section-title" data-en="Leadership Experience" data-ar="الخبرة القيادية">الخبرة القيادية</div>
-
-    <div class="experience-item">
-        <div class="experience-header">
-          <div class="experience-title" data-en="Computer & Network Engineering Team Leader – Scientific Committee" data-ar="قائدة فريق هندسة الحاسب والشبكات – اللجنة العلمية">قائدة فريق هندسة الحاسب والشبكات – اللجنة العلمية</div>
-          <div class="experience-date" data-en="Nov 2025 – Jun 2026" data-ar="نوفمبر 2025 – يونيو 2026">نوفمبر 2025 – يونيو 2026</div>
-        </div>
-        <div class="experience-org" data-en="Computer Club — Umm Al-Qura University" data-ar="نادي الحاسبات — جامعة أم القرى">نادي الحاسبات — جامعة أم القرى</div>
-        <div class="experience-desc" data-en="Led the team, coordinated tasks, and organized workshops and educational programs for Computer & Network Engineering students. The team won the Best Scientific Team award." data-ar="قيادة الفريق وتنسيق المهام وتنظيم الورش والبرامج التعليمية لطلبة هندسة الحاسب والشبكات، وحصل الفريق على جائزة أفضل فريق علمي.">قيادة الفريق وتنسيق المهام وتنظيم الورش والبرامج التعليمية لطلبة هندسة الحاسب والشبكات، وحصل الفريق على جائزة أفضل فريق علمي.</div>
-      </div>
-
-      <div class="experience-item">
-        <div class="experience-header">
-          <div class="experience-title" data-en="Executive Team Member – Digital Rainbow Exhibition" data-ar="عضوة الفريق التنفيذي – معرض Digital Rainbow">عضوة الفريق التنفيذي – معرض Digital Rainbow</div>
-          <div class="experience-date" data-en="May 2026" data-ar="مايو 2026">مايو 2026</div>
-        </div>
-        <div class="experience-org" data-en="Computer Club — Umm Al-Qura University" data-ar="نادي الحاسبات — جامعة أم القرى">نادي الحاسبات — جامعة أم القرى</div>
-        <div class="experience-desc" data-en="Responsible for the Computer & Network Engineering booth and its projects, presenting IoT applications across multiple fields." data-ar="مسؤولة عن بوث هندسة الحاسب والشبكات ومشاريعه، وعرض تطبيقات إنترنت الأشياء في مجالات متعددة.">مسؤولة عن بوث هندسة الحاسب والشبكات ومشاريعه، وعرض تطبيقات إنترنت الأشياء في مجالات متعددة.</div>
-      </div>
-
-      <div class="experience-item">
-        <div class="experience-header">
-          <div class="experience-title" data-en="Workshop Presenter – ARB" data-ar="مقدّمة ورشة ARB">مقدّمة ورشة ARB</div>
-          <div class="experience-date" data-en="Feb 2026" data-ar="فبراير 2026">فبراير 2026</div>
-        </div>
-        <div class="experience-org" data-en="Computer Club — Umm Al-Qura University (Microsoft Teams)" data-ar="نادي الحاسبات — جامعة أم القرى (عبر Teams)">نادي الحاسبات — جامعة أم القرى (عبر Teams)</div>
-        <div class="experience-desc" data-en="Presented the ARB workshop online over two days (15–16 Feb 2026)." data-ar="تقديم ورشة ARB عن بُعد على مدى يومين (15–16 فبراير 2026).">تقديم ورشة ARB عن بُعد على مدى يومين (15–16 فبراير 2026).</div>
-      </div>
-  </div>
-
-  <!-- VOLUNTEERING -->
-  <div class="modern-card" id="volunteering">
-    <span class="section-tag" data-en="VOLUNTEER WORK" data-ar="VOLUNTEER WORK">VOLUNTEER WORK</span>
-    <div class="section-title" data-en="Volunteering" data-ar="التطوع">التطوع</div>
-
-    <div class="experience-item">
-      <div class="experience-header">
-        <div class="experience-title" data-en="Content Writer" data-ar="كاتبة محتوى">كاتبة محتوى</div>
-        <div class="experience-date" data-en="May – Dec 2025" data-ar="مايو – ديسمبر 2025">مايو – ديسمبر 2025</div>
-      </div>
-      <div class="experience-org" data-en="KEBTAR Community (Volunteer)" data-ar="مجتمع كبتار (تطوعي)">مجتمع كبتار (تطوعي)</div>
-      <div class="experience-desc" data-en="Contributing to writing and formulating technical and cognitive content within the KEBTAR community." data-ar="المساهمة في كتابة وصياغة المحتوى التقني والمعرفي ضمن مجتمع كبتار.">المساهمة في كتابة وصياغة المحتوى التقني والمعرفي ضمن مجتمع كبتار.</div>
-    </div>
-
-      <div class="experience-item">
-      <div class="experience-header">
-        <div class="experience-title" data-en="Co-author – Al-Hasoubi Newsletter, Issue 30" data-ar="مشاركة في كتابة نشرة الحاسوبي – العدد 30">مشاركة في كتابة نشرة الحاسوبي – العدد 30</div>
-        <div class="experience-date" data-en="2026" data-ar="2026">2026</div>
-      </div>
-      <div class="experience-org" data-en="Al-Hasoubi Newsletter" data-ar="نشرة الحاسوبي">نشرة الحاسوبي</div>
-      <div class="experience-desc" data-en="Co-wrote technical content for Issue 30 of the newsletter." data-ar="المشاركة في كتابة المحتوى التقني للعدد 30 من النشرة.">المشاركة في كتابة المحتوى التقني للعدد 30 من النشرة.</div>
-    </div>
-
-    <div class="experience-item">
-      <div class="experience-header">
-        <div class="experience-title" data-en="Website Development & Content Writing for Computer Engineering" data-ar="المساهمة في تطوير موقع وكتابة محتوى تخصص هندسة الحاسب والشبكات">المساهمة في تطوير موقع وكتابة محتوى تخصص هندسة الحاسب والشبكات</div>
-        <div class="experience-date" data-en="July 2025" data-ar="يوليو 2025">يوليو 2025</div>
-      </div>
-      <div class="experience-org" data-en="Manar Initiative" data-ar="مبادرة منار">مبادرة منار</div>
-      <div class="experience-desc" data-en="Contributing to technical content development and enriching the initiative's website for Computer Engineering and Networks." data-ar="المساهمة في تطوير المحتوى التقني وإثراء موقع المبادرة لتخصص هندسة الحاسب والشبكات.">المساهمة في تطوير المحتوى التقني وإثراء موقع المبادرة لتخصص هندسة الحاسب والشبكات.</div>
-    </div>
-
-    <div class="experience-item">
-      <div class="experience-header">
-        <div class="experience-title" data-en="Speaker at Faculty of Computing Booth" data-ar="متحدثة في بوث كلية الحاسبات">متحدثة في بوث كلية الحاسبات</div>
-        <div class="experience-date" data-en="December 2025" data-ar="ديسمبر 2025">ديسمبر 2025</div>
-      </div>
-      <div class="experience-org" data-en="Umm Al-Qura University — Volunteering Day" data-ar="جامعة أم القرى — يوم التطوع">جامعة أم القرى — يوم التطوع</div>
-      <div class="experience-desc" data-en="Representing the college and talking about academic and technical initiatives and opportunities." data-ar="تمثيل الكلية والتحدث عن المبادرات والفرص الأكاديمية والتقنية.">تمثيل الكلية والتحدث عن المبادرات والفرص الأكاديمية والتقنية.</div>
-    </div>
-  </div>
-
-  <!-- AWARDS & ACHIEVEMENTS -->
-  <div class="modern-card" id="awards">
-    <span class="section-tag" data-en="HONORS & AWARDS" data-ar="HONORS & AWARDS">HONORS & AWARDS</span>
-    <div class="section-title" data-en="Honors & Awards" data-ar="الجوائز والإنجازات">الجوائز والإنجازات</div>
-
-    <div style="display: flex; flex-direction: column; gap: 16px;">
-      <div class="experience-item" style="margin-bottom: 0;">
-        <div class="experience-header">
-          <div class="experience-title" data-en="6th Place – MiyahThon 3" data-ar="المركز السادس – مياهثون 3">المركز السادس – مياهثون 3</div>
-          <div class="experience-date" data-en="Dec 2026" data-ar="ديسمبر 2026">ديسمبر 2026</div>
-        </div>
-        <div class="experience-org" data-en="Saudi Water Innovation Center" data-ar="مركز الابتكار السعودي للمياه">مركز الابتكار السعودي للمياه</div>
-        <div class="experience-desc" data-en="Placed 6th with Rayyan, an AI-powered smart irrigation system built with ESP32 and IoT." data-ar="تحقيق المركز السادس بمشروع ريّان، نظام ري ذكي مدعوم بالذكاء الاصطناعي باستخدام ESP32 وإنترنت الأشياء.">تحقيق المركز السادس بمشروع ريّان، نظام ري ذكي مدعوم بالذكاء الاصطناعي باستخدام ESP32 وإنترنت الأشياء.</div>
-      </div>
-
-      <div class="experience-item" style="margin-bottom: 0;">
-        <div class="experience-header">
-          <div class="experience-title" data-en="Best Scientific Team Award" data-ar="جائزة أفضل فريق علمي">جائزة أفضل فريق علمي</div>
-          <div class="experience-date" data-en="2025 – 2026" data-ar="2025 – 2026">2025 – 2026</div>
-        </div>
-        <div class="experience-org" data-en="Scientific Committee, Computer Club — Umm Al-Qura University" data-ar="اللجنة العلمية، نادي الحاسبات — جامعة أم القرى">اللجنة العلمية، نادي الحاسبات — جامعة أم القرى</div>
-        <div class="experience-desc" data-en="Awarded to the Computer & Network Engineering team that I led in the Scientific Committee." data-ar="حصل عليها فريق هندسة الحاسب والشبكات الذي كنت أقوده في اللجنة العلمية.">حصل عليها فريق هندسة الحاسب والشبكات الذي كنت أقوده في اللجنة العلمية.</div>
-      </div>
-      <div class="experience-item" style="margin-bottom: 0;">
-        <div class="experience-header">
-          <div class="experience-title" data-en="2nd Place – Impactathon Hackathon" data-ar="المركز الثاني – هاكاثون إمباكتثون">المركز الثاني – هاكاثون إمباكتثون</div>
-          <div class="experience-date" data-en="Dec 2025" data-ar="ديسمبر 2025">ديسمبر 2025</div>
-        </div>
-        <div class="experience-org" data-en="Namothaj Association — with the Impact Engineering team" data-ar="جمعية نموذج — مع فريق هندسة الأثر">جمعية نموذج — مع فريق هندسة الأثر</div>
-        <div class="experience-desc" data-en="Winning with a project model for data analysis and generating smart evaluation models for non-profit organizations." data-ar="الفوز في مشروع نموذج لتحليل البيانات وتوليد نماذج تقييم ذكية للجمعيات غير الربحية.">الفوز في مشروع نموذج لتحليل البيانات وتوليد نماذج تقييم ذكية للجمعيات غير الربحية.</div>
-      </div>
-
-      <div class="experience-item" style="margin-bottom: 0;">
-        <div class="experience-header">
-          <div class="experience-title" data-en="Star of the Term" data-ar="نجمة الترم">نجمة الترم</div>
-          <div class="experience-date" data-en="2025 – 2026" data-ar="2025 – 2026">2025 – 2026</div>
-        </div>
-        <div class="experience-org" data-en="Computing Club — Umm Al-Qura University" data-ar="نادي الحاسبات — جامعة أم القرى">نادي الحاسبات — جامعة أم القرى</div>
-        <div class="experience-desc" data-en="In appreciation of outstanding performance, continuous giving, and effective contributions to supporting the club's work and goals." data-ar="تقديراً للأداء المتميز والعطاء المستمر والإسهامات الفعالة في دعم أعمال النادي وتحقيق أهدافه.">تقديراً للأداء المتميز والعطاء المستمر والإسهامات الفعالة في دعم أعمال النادي وتحقيق أهدافه.</div>
-      </div>
-      <div class="experience-item" style="margin-bottom: 0;">
-        <div class="experience-header">
-          <div class="experience-title" data-en="Finalist – Amad Hackathon" data-ar="متأهلة للنهائي – هاكاثون أمد">متأهلة للنهائي – هاكاثون أمد</div>
-          <div class="experience-date" data-en="Jul 2026" data-ar="يوليو 2026">يوليو 2026</div>
-        </div>
-        <div class="experience-org" data-en="Tuwaiq Academy" data-ar="أكاديمية طويق">أكاديمية طويق</div>
-        <div class="experience-desc" data-en="Reached the finals as the team's UI designer, designing the user interface and user flow for our solution." data-ar="الوصول للتصفيات النهائية بدور مصممة واجهات الفريق، وتصميم واجهة المستخدم ورحلة الاستخدام للحل.">الوصول للتصفيات النهائية بدور مصممة واجهات الفريق، وتصميم واجهة المستخدم ورحلة الاستخدام للحل.</div>
-      </div>
-
-      <div class="experience-item" style="margin-bottom: 0;">
-        <div class="experience-header">
-          <div class="experience-title" data-en="Finalist – Athar Hackathon" data-ar="متأهلة للنهائي – هاكاثون أثر">متأهلة للنهائي – هاكاثون أثر</div>
-          <div class="experience-date" data-en="Oct 2025" data-ar="أكتوبر 2025">أكتوبر 2025</div>
-        </div>
-        <div class="experience-org" data-en="King Abdulaziz University — First Conference of Innovation & Entrepreneurship" data-ar="جامعة الملك عبدالعزيز — المؤتمر الأول للابتكار وريادة الأعمال">جامعة الملك عبدالعزيز — المؤتمر الأول للابتكار وريادة الأعمال</div>
-        <div class="experience-desc" data-en="Reached the finals with a smart bin that automatically sorts waste by type." data-ar="الوصول للتصفيات النهائية بمشروع حاوية ذكية تفرز النفايات تلقائياً حسب نوعها.">الوصول للتصفيات النهائية بمشروع حاوية ذكية تفرز النفايات تلقائياً حسب نوعها.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- CONTACT -->
-  <div class="modern-card" id="contact">
-    <span class="section-tag" data-en="GET IN TOUCH" data-ar="GET IN TOUCH">GET IN TOUCH</span>
-    <div class="section-title" data-en="Contact" data-ar="تواصل">تواصل</div>
-
-    <div class="contact-wrapper">
-      <img src="photo_2026-08-17_02-56-12.jpg" alt="Contact" class="contact-avatar">
-      <div class="contact-info">
-        <p data-en="Available for internship opportunities, work, and collaborative projects." data-ar="متاحة لفرص التدريب، العمل، والمشاريع التعاونية.">متاحة لفرص التدريب، العمل، والمشاريع التعاونية.</p>
-        <span data-en="I'm glad to connect through the following platforms:" data-ar="يسعدني تواصلكم عبر المنصات التالية:">يسعدني تواصلكم عبر المنصات التالية:</span>
-      </div>
-      <div class="contact-social-buttons">
-        <a href="mailto:noorah.bakhil@gmail.com" class="social-btn" data-en="Email" data-ar="البريد الإلكتروني">البريد الإلكتروني</a>
-        <a href="https://www.linkedin.com/in/noorah-bakhil-93a59b30a/" target="_blank" class="social-btn">LinkedIn</a>
-        <a href="https://x.com/_noorah87?s=11" target="_blank" class="social-btn">X / Twitter</a>
-        <a href="https://github.com/noorah20" target="_blank" class="social-btn">GitHub</a>
-      </div>
-    </div>
-  </div>
-
-</div>
-
-<!-- JavaScript for Language Switcher -->
+</section>
+<footer data-en="© 2026 Noorah Bakhil">© 2026 نوره باخيل</footer>
 <script>
-  let currentLang = 'ar';
+{
+  const done = 12;
+  const leds = document.getElementById('leds');
+  leds.innerHTML = Array.from({length:100}, (_, i) => `<i class="${i < done ? 'on' : ''}"></i>`).join('');
 
-  function toggleLanguage() {
-    const htmlRoot = document.getElementById('htmlRoot');
-    const langBtn = document.getElementById('langToggleBtn');
-    const elementsToTranslate = document.querySelectorAll('[data-en]');
+  const root = document.getElementById('root');
+  const btn = document.getElementById('lang');
+  const els = [...document.querySelectorAll('[data-en]')];
+  els.forEach(el => el.dataset.ar = el.innerHTML);
+  let lang = 'ar';
+  btn.addEventListener('click', () => {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    root.lang = lang;
+    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    btn.textContent = lang === 'ar' ? 'English' : 'عربي';
+    els.forEach(el => el.innerHTML = el.dataset[lang]);
+    document.getElementById('prev').innerHTML = lang === 'ar' ? '&#8594;' : '&#8592;';
+    document.getElementById('next').innerHTML = lang === 'ar' ? '&#8592;' : '&#8594;';
+  });
 
-    if (currentLang === 'ar') {
-      currentLang = 'en';
-      htmlRoot.setAttribute('lang', 'en');
-      htmlRoot.setAttribute('dir', 'ltr');
-      langBtn.textContent = 'عربي / EN';
-
-      elementsToTranslate.forEach(el => {
-        if (!el.hasAttribute('data-ar')) {
-          el.setAttribute('data-ar', el.innerHTML);
-        }
-        if (el.hasAttribute('data-en')) {
-          el.innerHTML = el.getAttribute('data-en');
-        }
-      });
-    } else {
-      currentLang = 'ar';
-      htmlRoot.setAttribute('lang', 'ar');
-      htmlRoot.setAttribute('dir', 'rtl');
-      langBtn.textContent = 'EN / عربي';
-
-      elementsToTranslate.forEach(el => {
-        if (el.hasAttribute('data-ar')) {
-          el.innerHTML = el.getAttribute('data-ar');
-        }
-      });
-    }
-  }
+  const track = document.getElementById('track');
+  const step = d => {
+    const w = track.querySelector('.cert').offsetWidth + 16;
+    const dir = root.dir === 'rtl' ? -1 : 1;
+    track.scrollBy({left: d * w * dir, behavior: 'smooth'});
+  };
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  document.getElementById('next').addEventListener('click', () => step(1));
+  track.tabIndex = 0;
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(root.dir === 'rtl' ? 1 : -1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(root.dir === 'rtl' ? -1 : 1); }
+  });
+}
 </script>
-
 </body>
 </html>
